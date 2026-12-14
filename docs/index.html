@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOT — Pixel Art, Icon & Cursor Editor</title>
+    <meta name="description" content="DOT is a fast, lightweight desktop pixel art, Windows icon (.ico), and cursor editor with non-destructive alpha masks, dithering gradients, palette management, and built-in scripting.">
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-card: #f6f8fa;
+            --bg-card-hover: #eef2f6;
+            --text-main: #1f2328;
+            --text-muted: #59636e;
+            --border-color: #d1d9e0;
+            --accent: #0969da;
+            --accent-hover: #0550ae;
+            --accent-bg: rgba(9, 105, 218, 0.08);
+            --badge-bg: rgba(9, 105, 218, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #14161b;
+            --bg-card: #1c1f26;
+            --bg-card-hover: #232730;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --border-color: #2d333b;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --accent-bg: rgba(88, 166, 255, 0.12);
+            --badge-bg: rgba(88, 166, 255, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Top Navbar */
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            text-decoration: none !important;
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 6px);
+            grid-template-rows: repeat(3, 6px);
+            gap: 2px;
+        }
+
+        .logo-grid span {
+            border-radius: 1px;
+            background: var(--accent);
+        }
+
+        .logo-grid span:nth-child(2),
+        .logo-grid span:nth-child(4),
+        .logo-grid span:nth-child(6),
+        .logo-grid span:nth-child(8) {
+            opacity: 0.45;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 64px 24px 48px 24px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 999px;
+            background-color: var(--badge-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 0 auto 16px auto;
+            max-width: 760px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 660px;
+            margin: 0 auto 32px auto;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent);
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-card);
+            color: var(--text-main) !important;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-decoration: none !important;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background-color: var(--bg-card-hover);
+        }
+
+        .release-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Features Grid */
+        .section {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px 24px 56px 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin: 0 0 28px 0;
+            font-size: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Quick Start Box */
+        .quickstart {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 26px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .quickstart h3 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+        }
+
+        .quickstart p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-grid" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+                <span>DOT</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="template.html?file=shortcuts.md">Documentation</a>
+                <a href="https://github.com/minghir/dots/releases" target="_blank" rel="noopener">Releases</a>
+                <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light theme">🌓</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="badge">Desktop Pixel Art &amp; Windows Icon Editor</span>
+            <h1>Craft crisp pixel art, multi-size icons, and custom cursors.</h1>
+            <p>
+                <strong>DOT</strong> is a fast, native desktop editor designed for pixel artists, UI designers, and indie game developers — combining Photoshop-style workflows with pixel-accurate precision.
+            </p>
+
+            <div class="cta-group">
+                <a href="https://github.com/minghir/dots/releases/latest" class="btn-primary" target="_blank" rel="noopener">
+                    ⬇ Download Latest Release (Windows)
+                </a>
+                <a href="template.html?file=shortcuts.md" class="btn-secondary">
+                    📖 Read Documentation
+                </a>
+            </div>
+            <div class="release-hint">
+                Includes <code>dots.exe</code> (visual editor) &amp; <code>dot.exe</code> (CLI / script runner) · <a href="https://github.com/minghir/dots" target="_blank" rel="noopener">GitHub Repository</a>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <h2 class="section-title">Built for precision pixel work</h2>
+            <p class="section-subtitle">Everything you need to draw, shade, animate, and export without bloated menus.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🎨 Layers &amp; Non-Destructive Masks</h3>
+                    <p>Full layer stack with Porter-Duff alpha compositing, per-layer alpha masks, and instant <strong>Quick Mask (Q)</strong> rubylith overlay editing.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🌈 Dithered Gradients &amp; Brushes</h3>
+                    <p>Linear and radial gradients with live outside-canvas handles, Bayer 4×4 ordered dithering, pixel-perfect pencil strokes, and dynamic sculpt/shade brushes.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🧩 Palette Management</h3>
+                    <p>Import and export industry-standard palettes (<code>.gpl</code>, <code>.pal</code>, <code>.hex</code>) from Lospec or Aseprite, or automatically extract palettes from any frame.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🪟 Multi-Format Icons &amp; Cursors</h3>
+                    <p>Edit native <code>.dots</code> projects, multi-resolution Windows <code>.ico</code> files, and custom cursors with visual hotspot placement and timeline animation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🎚️ Non-Destructive Color Adjustments</h3>
+                    <p>Real-time preview dialogs for <strong>Levels</strong>, <strong>Curves</strong>, <strong>HSL</strong>, <strong>Color Balance</strong>, and <strong>Brightness/Contrast</strong> scoped to layers or selections.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⚡ Built-in <code>.dot</code> Scripting</h3>
+                    <p>Automate procedural textures, batch operations, and custom filters directly inside the editor or headless via the bundled <code>dot.exe</code> CLI tool.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="quickstart">
+                <div>
+                    <h3>New to DOT?</h3>
+                    <p>Explore the complete keyboard &amp; Wacom shortcut reference to speed up your workflow.</p>
+                </div>
+                <a href="template.html?file=shortcuts.md" class="btn-secondary">
+                    Open Keyboard Shortcuts →
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>DOT Pixel &amp; Icon Editor</span> ·
+        <a href="https://github.com/minghir/dots" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/minghir/dots/releases" target="_blank" rel="noopener">Downloads</a> ·
+        <a href="https://github.com/minghir/dots/issues" target="_blank" rel="noopener">Report an Issue</a> ·
+        <a href="template.html?file=shortcuts.md">Docs</a>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("dot_docs_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+
+        themeBtn.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("dot_docs_theme", next);
+        });
+    </script>
+</body>
+</html>

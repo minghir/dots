@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation — DOTS Pixel & Icon Editor</title>
+    <script src="marked.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-sidebar: #f6f8fa;
+            --text-main: #24292e;
+            --text-muted: #586069;
+            --border-color: #e1e4e8;
+            --accent: #0366d6;
+            --accent-bg: rgba(3, 102, 214, 0.08);
+            --code-bg: rgba(27, 31, 35, 0.06);
+            --table-alt: #f6f8fa;
+            --quote-border: #dfe2e5;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #181a1f;
+            --bg-sidebar: #1f2229;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --accent: #58a6ff;
+            --accent-bg: rgba(88, 166, 255, 0.12);
+            --code-bg: rgba(110, 118, 129, 0.25);
+            --table-alt: #21262d;
+            --quote-border: #3b434b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Documentation Sidebar */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.4px;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin: 8px 0 4px 8px;
+        }
+
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 7px 10px;
+            border-radius: 6px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.15s;
+        }
+
+        .nav-list a:hover {
+            background-color: var(--code-bg);
+        }
+
+        .nav-list a.active {
+            background-color: var(--accent-bg);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .markdown-body {
+            width: 100%;
+            max-width: 960px;
+            padding: 32px 44px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+            margin-top: 1.4em;
+        }
+
+        h1:first-child {
+            margin-top: 0;
+        }
+
+        blockquote {
+            margin: 12px 0;
+            padding: 8px 16px;
+            border-left: 4px solid var(--accent);
+            background-color: var(--accent-bg);
+            border-radius: 0 6px 6px 0;
+            color: var(--text-main);
+        }
+
+        blockquote p {
+            margin: 0;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 0.2em 0.45em;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 88%;
+            border: 1px solid var(--border-color);
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            border: none;
+        }
+
+        pre {
+            background-color: var(--bg-sidebar);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            overflow: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0 18px 0;
+        }
+
+        table th, table td {
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--bg-sidebar);
+            font-weight: 600;
+        }
+
+        table tr:nth-child(2n) {
+            background-color: var(--table-alt);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .markdown-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div>
+                <div class="brand-title">DOTS Docs</div>
+                <div class="brand-sub">Pixel & Icon Editor</div>
+            </div>
+            <button class="theme-btn" id="themeToggle" title="Toggle theme">🌓</button>
+        </div>
+
+        <nav id="docNav">
+            <!-- Navigation is populated dynamically from DOC_PAGES below -->
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <article class="markdown-body" id="content">
+            <p>Loading documentation...</p>
+        </article>
+    </main>
+
+    <script>
+        // 1. Documentation page catalog.
+        // Add new .md files here as you create them.
+        const DOC_PAGES = [
+            {
+                section: "Quick Reference",
+                items: [
+                    { title: "Keyboard Shortcuts", file: "shortcuts.md" }
+                ]
+            },
+            {
+                section: "User Guide (Coming Soon)",
+                items: [
+                    // Uncomment as you create these files:
+                    // { title: "Tools & Brushes", file: "tools.md" },
+                    // { title: "Layers & Alpha Masks", file: "layers.md" },
+                    // { title: "Palettes & Colors", file: "palettes.md" },
+                    // { title: "Scripting (.dot)", file: "scripting.md" }
+                ]
+            }
+        ];
+
+        const DEFAULT_FILE = "shortcuts.md";
+
+        function getQueryVariable(variable) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(variable) || DEFAULT_FILE;
+        }
+
+        function sanitizeFileName(file) {
+            // Prevent path traversal; allow only local .md files
+            const clean = file.replace(/\\/g, "/").split("/").pop();
+            return clean && clean.endsWith(".md") ? clean : DEFAULT_FILE;
+        }
+
+        const activeFile = sanitizeFileName(getQueryVariable("file"));
+
+        // Build sidebar menu and highlight the active page
+        function renderSidebar() {
+            const nav = document.getElementById("docNav");
+            nav.innerHTML = "";
+
+            DOC_PAGES.forEach(group => {
+                if (!group.items || group.items.length === 0) return;
+
+                const heading = document.createElement("div");
+                heading.className = "nav-section-title";
+                heading.textContent = group.section;
+                nav.appendChild(heading);
+
+                const ul = document.createElement("ul");
+                ul.className = "nav-list";
+
+                group.items.forEach(item => {
+                    const li = document.createElement("li");
+                    const a = document.createElement("a");
+                    a.href = `?file=${encodeURIComponent(item.file)}`;
+                    a.textContent = item.title;
+                    if (item.file.toLowerCase() === activeFile.toLowerCase()) {
+                        a.classList.add("active");
+                        document.title = `${item.title} — DOTS Docs`;
+                    }
+                    li.appendChild(a);
+                    ul.appendChild(li);
+                });
+
+                nav.appendChild(ul);
+            });
+        }
+
+        // Fetch and render the Markdown file
+        function loadMarkdown(file) {
+            fetch(file)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Could not load file: <code>${file}</code> (HTTP ${response.status})`);
+                    }
+                    return response.text();
+                })
+                .then(markdownText => {
+                    document.getElementById("content").innerHTML = marked.parse(markdownText);
+                })
+                .catch(error => {
+                    document.getElementById("content").innerHTML = `
+                        <h2>Loading Error</h2>
+                        <p>${error.message}</p>
+                        <p>Make sure <code>${file}</code> exists in the same folder as <code>template.html</code> and that the page is served via a local server or WebView.</p>
+                    `;
+                });
+        }
+
+        // Dark / Light mode toggle persisted in localStorage
+        const themeBtn = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("dot_docs_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+
+        themeBtn.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme");
+            const next = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("dot_docs_theme", next);
+        });
+
+        renderSidebar();
+        loadMarkdown(activeFile);
+    </script>
+</body>
+</html>
