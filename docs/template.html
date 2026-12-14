@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentation — DOTS Pixel & Icon Editor</title>
+    <title>Documentation — DOTS Pixel &amp; Icon Editor</title>
+    <link rel="icon" type="image/x-icon" href="images/app_icon.ico">
+    <link rel="icon" type="image/png" href="images/app_icon.png">
     <script src="marked.min.js"></script>
     <style>
         :root {
@@ -17,14 +19,15 @@
             --code-bg: rgba(27, 31, 35, 0.06);
             --table-alt: #f6f8fa;
             --quote-border: #dfe2e5;
+            --topbar-height: 54px;
         }
 
         [data-theme="dark"] {
-            --bg-body: #181a1f;
-            --bg-sidebar: #1f2229;
+            --bg-body: #14161b;
+            --bg-sidebar: #1c1f26;
             --text-main: #e6edf3;
             --text-muted: #8b949e;
-            --border-color: #30363d;
+            --border-color: #2d333b;
             --accent: #58a6ff;
             --accent-bg: rgba(88, 166, 255, 0.12);
             --code-bg: rgba(110, 118, 129, 0.25);
@@ -43,8 +46,86 @@
             background-color: var(--bg-body);
             margin: 0;
             padding: 0;
-            display: flex;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navbar (identică cu index.html) */
+        header {
+            height: var(--topbar-height);
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-sidebar);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            text-decoration: none !important;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active-top {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+        }
+
+        /* Layout sub Topbar */
+        .docs-layout {
+            display: flex;
+            flex: 1;
         }
 
         /* Documentation Sidebar */
@@ -56,44 +137,27 @@
             padding: 20px 16px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             position: sticky;
-            top: 0;
-            height: 100vh;
+            top: var(--topbar-height);
+            height: calc(100vh - var(--topbar-height));
             overflow-y: auto;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 12px;
+        .sidebar-header {
+            padding-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
         }
 
         .brand-title {
             font-weight: 700;
-            font-size: 16px;
-            letter-spacing: 0.4px;
+            font-size: 15px;
+            letter-spacing: 0.3px;
         }
 
         .brand-sub {
             font-size: 12px;
             color: var(--text-muted);
-        }
-
-        .theme-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-radius: 6px;
-            padding: 4px 8px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .theme-btn:hover {
-            border-color: var(--accent);
         }
 
         .nav-section-title {
@@ -223,7 +287,7 @@
         }
 
         @media (max-width: 768px) {
-            body {
+            .docs-layout {
                 flex-direction: column;
             }
             .sidebar {
@@ -241,25 +305,41 @@
 </head>
 <body>
 
-    <aside class="sidebar">
-        <div class="brand">
-            <div>
-                <div class="brand-title">DOTS Docs</div>
-                <div class="brand-sub">Pixel & Icon Editor</div>
-            </div>
-            <button class="theme-btn" id="themeToggle" title="Toggle theme">🌓</button>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/app_icon.png" alt="DOTS Icon" class="logo-icon">
+                <span>DOTS</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#features">Features</a>
+                <a href="template.html?file=shortcuts.md" class="active-top">Documentation</a>
+                <a href="https://github.com/minghir/dots/releases" target="_blank" rel="noopener">Releases</a>
+                <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light theme">🌓</button>
+            </nav>
         </div>
+    </header>
 
-        <nav id="docNav">
-            <!-- Navigation is populated dynamically from DOC_PAGES below -->
-        </nav>
-    </aside>
+    <div class="docs-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-title">DOTS Docs</div>
+                <div class="brand-sub">Pixel, Icon &amp; Cursor Studio</div>
+            </div>
 
-    <main class="main-wrapper">
-        <article class="markdown-body" id="content">
-            <p>Loading documentation...</p>
-        </article>
-    </main>
+            <nav id="docNav">
+                <!-- Navigation is populated dynamically from DOC_PAGES below -->
+            </nav>
+        </aside>
+
+        <main class="main-wrapper">
+            <article class="markdown-body" id="content">
+                <p>Loading documentation...</p>
+            </article>
+        </main>
+    </div>
 
     <script>
         // 1. Documentation page catalog.

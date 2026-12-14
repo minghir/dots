@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOT — Pixel Art, Icon & Cursor Editor</title>
-    <meta name="description" content="DOT is a fast, lightweight desktop pixel art, Windows icon (.ico), and cursor editor with non-destructive alpha masks, dithering gradients, palette management, and built-in scripting.">
+    <title>DOTS — Pixel Art, Icon &amp; Cursor Editor</title>
+    <meta name="description" content="DOTS is a fast, lightweight desktop pixel art, Windows icon (.ico), and cursor editor with non-destructive alpha masks, dithering gradients, palette management, and built-in scripting.">
+    <link rel="icon" type="image/x-icon" href="images/app_icon.ico">
+    <link rel="icon" type="image/png" href="images/app_icon.png">
     <style>
         :root {
             --bg-body: #ffffff;
@@ -66,7 +68,7 @@
         .nav-container {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 14px 24px;
+            padding: 12px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -84,23 +86,11 @@
             text-decoration: none !important;
         }
 
-        .logo-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 6px);
-            grid-template-rows: repeat(3, 6px);
-            gap: 2px;
-        }
-
-        .logo-grid span {
-            border-radius: 1px;
-            background: var(--accent);
-        }
-
-        .logo-grid span:nth-child(2),
-        .logo-grid span:nth-child(4),
-        .logo-grid span:nth-child(6),
-        .logo-grid span:nth-child(8) {
-            opacity: 0.45;
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            object-fit: cover;
         }
 
         .nav-links {
@@ -140,6 +130,15 @@
             margin: 0 auto;
             padding: 64px 24px 48px 24px;
             text-align: center;
+        }
+
+        .hero-icon {
+            width: 84px;
+            height: 84px;
+            border-radius: 18px;
+            margin: 0 auto 20px auto;
+            display: block;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
 
         .badge {
@@ -314,12 +313,8 @@
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <div class="logo-grid" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                    <span></span><span></span><span></span>
-                    <span></span><span></span><span></span>
-                </div>
-                <span>DOT</span>
+                <img src="images/app_icon.png" alt="DOTS Icon" class="logo-icon">
+                <span>DOTS</span>
             </a>
 
             <nav class="nav-links">
@@ -333,10 +328,11 @@
 
     <main>
         <section class="hero">
+            <img src="images/app_icon.png" alt="DOTS Application Icon" class="hero-icon">
             <span class="badge">Desktop Pixel Art &amp; Windows Icon Editor</span>
             <h1>Craft crisp pixel art, multi-size icons, and custom cursors.</h1>
             <p>
-                <strong>DOT</strong> is a fast, native desktop editor designed for pixel artists, UI designers, and indie game developers — combining Photoshop-style workflows with pixel-accurate precision.
+                <strong>DOTS</strong> is a fast, native desktop editor designed for pixel artists, UI designers, and indie game developers — combining Photoshop-style workflows with pixel-accurate precision.
             </p>
 
             <div class="cta-group">
@@ -348,7 +344,7 @@
                 </a>
             </div>
             <div class="release-hint">
-                Includes <code>dots.exe</code> (visual editor) &amp; <code>dot.exe</code> (CLI / script runner) · <a href="https://github.com/minghir/dots" target="_blank" rel="noopener">GitHub Repository</a>
+                Includes <code>dots.exe</code> (visual editor) &amp; <code>dot.exe</code> (CLI / <code>.dot</code> script runner) · <a href="https://github.com/minghir/dots" target="_blank" rel="noopener">GitHub Repository</a>
             </div>
         </section>
 
@@ -384,7 +380,7 @@
 
                 <div class="feature-card">
                     <h3>⚡ Built-in <code>.dot</code> Scripting</h3>
-                    <p>Automate procedural textures, batch operations, and custom filters directly inside the editor or headless via the bundled <code>dot.exe</code> CLI tool.</p>
+                    <p>Automate procedural textures, batch operations, and custom filters directly inside DOTS or headless via the bundled <code>dot.exe</code> CLI tool.</p>
                 </div>
             </div>
         </section>
@@ -392,7 +388,7 @@
         <section class="section">
             <div class="quickstart">
                 <div>
-                    <h3>New to DOT?</h3>
+                    <h3>New to DOTS?</h3>
                     <p>Explore the complete keyboard &amp; Wacom shortcut reference to speed up your workflow.</p>
                 </div>
                 <a href="template.html?file=shortcuts.md" class="btn-secondary">
@@ -403,7 +399,7 @@
     </main>
 
     <footer>
-        <span>DOT Pixel &amp; Icon Editor</span> ·
+        <span>DOTS Pixel, Icon &amp; Cursor Studio</span> ·
         <a href="https://github.com/minghir/dots" target="_blank" rel="noopener">GitHub</a> ·
         <a href="https://github.com/minghir/dots/releases" target="_blank" rel="noopener">Downloads</a> ·
         <a href="https://github.com/minghir/dots/issues" target="_blank" rel="noopener">Report an Issue</a> ·
